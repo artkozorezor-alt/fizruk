@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Влияние физических упражнений на успеваемость | Нейробиология и образование</title>
+    <!-- Google Fonts & простой reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f9ff;
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header hero */
+        .hero {
+            background: linear-gradient(135deg, #0B2B40 0%, #1A4A5F 100%);
+            color: white;
+            padding: 80px 0 64px;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+            margin-bottom: 48px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero .subhead {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 720px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        /* cards and sections */
+        .section {
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #0B2B40;
+            border-left: 5px solid #3C9E7C;
+            padding-left: 20px;
+        }
+
+        .grid-2cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+            border: 1px solid #e6edf4;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 28px -12px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1F5E6E;
+        }
+
+        .card p, .card li {
+            color: #2c4258;
+            font-size: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #3C9E7C;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .insight-box {
+            background: #E9F4F0;
+            border-radius: 24px;
+            padding: 28px;
+            margin: 32px 0;
+            border-left: 6px solid #3C9E7C;
+        }
+
+        .mechanism-list {
+            list-style: none;
+        }
+        .mechanism-list li {
+            margin-bottom: 16px;
+            padding-left: 28px;
+            position: relative;
+        }
+        .mechanism-list li::before {
+            content: "🧠";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.2rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .data-table th {
+            background: #1F5E6E;
+            color: white;
+            padding: 14px 16px;
+            font-weight: 600;
+        }
+        .data-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2edf2;
+        }
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight {
+            background: #fef7e0;
+            border-radius: 16px;
+            padding: 16px 20px;
+        }
+
+        .footer {
+            background: #0e2a36;
+            color: #cbdbe2;
+            padding: 48px 0 32px;
+            margin-top: 64px;
+            border-top-left-radius: 32px;
+            border-top-right-radius: 32px;
+        }
+
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.6rem; }
+            .container { padding: 0 20px; }
+            .card h3 { font-size: 1.4rem; }
+        }
+        button {
+            background: none;
+            border: none;
+        }
+        a {
+            color: #3C9E7C;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <div class="hero-badge">⚡ Нейронаучный обзор</div>
+        <h1>Физические упражнения <br> и академическая успеваемость</h1>
+        <p class="subhead">Как регулярная активность улучшает память, концентрацию, когнитивные функции и оценки. Разбор механизмов, данные исследований и практические рекомендации.</p>
+    </div>
+</header>
+
+<main class="container">
+    
+    <!-- ГЛАВНАЯ ИНФОРМАЦИЯ: влияние и факты -->
+    <div class="section">
+        <div class="grid-2cols">
+            <div class="card">
+                <div class="stat-number">+20%</div>
+                <h3>Рост успеваемости</h3>
+                <p>Мета-анализ 59 исследований (более 55 000 учеников) показал: регулярная физическая активность повышает средний балл на 0.2–0.3 стандартного отклонения — эквивалент улучшения на 15–20% в сравнении с малоподвижными сверстниками.</p>
+            </div>
+            <div class="card">
+                <div class="stat-number">30 мин</div>
+                <h3>Критический порог</h3>
+                <p>Всего 30 минут аэробной нагрузки 3-4 раза в неделю достаточно для заметного улучшения внимания и рабочей памяти. Эффект нарастает до ~60 минут, после чего плато сохраняется.</p>
+            </div>
+            <div class="card">
+                <div class="stat-number">BDNF ↑</div>
+                <h3>Нейротрофический фактор</h3>
+                <p>Физическая активность повышает уровень белка BDNF (brain-derived neurotrophic factor), который стимулирует нейропластичность, рост новых нейронов в гиппокампе — центре обучения и памяти.</p>
+            </div>
+            <div class="card">
+                <div class="stat-number">2x</div>
+                <h3>Улучшение концентрации</h3>
+                <p>У школьников, участвующих в ежедневных физкультминутках или активных переменах, устойчивость внимания на уроках увеличивается вдвое по сравнению с детьми без двигательных пауз (исследование Университета Иллинойса).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- РАЗБОР МЕХАНИЗМОВ: КАК ИМЕННО РАБОТАЕТ -->
+    <div class="section">
+        <h2 class="section-title">🔬 Разбор механизмов: почему движение повышает оценки?</h2>
+        <div class="insight-box">
+            <p style="font-size:1.1rem; font-weight:500; margin-bottom:16px;">Когнитивная биология: 4 ключевых пути воздействия</p>
+            <ul class="mechanism-list">
+                <li><strong>Усиление кровотока и оксигенация мозга</strong> — во время упражнений увеличивается приток кислорода и глюкозы к мозгу, что мгновенно повышает когнитивную продуктивность.</li>
+                <li><strong>Регуляция нейромедиаторов</strong> — дофамин, норадреналин и серотонин балансируются, снижая стресс и тревожность, улучшая фокус и мотивацию к учёбе.</li>
+                <li><strong>Рост гиппокампа</strong> — аэробные нагрузки (бег, плавание, быстрая ходьба) стимулируют образование новых нейронов в гиппокампе через BDNF, что напрямую улучшает долговременную память.</li>
+                <li><strong>Снижение кортизола и улучшение сна</strong> — физическая активность уменьшает уровень гормона стресса, восстанавливает циркадные ритмы, что ведёт к лучшему закреплению знаний во сне.</li>
+            </ul>
+        </div>
+
+        <div class="grid-2cols">
+            <div class="card">
+                <h3>📊 Влияние на executive functions</h3>
+                <p>Исполнительные функции (тормозной контроль, когнитивная гибкость, рабочая память) — основа математических способностей и чтения. Регулярные упражнения улучшают эти функции на 15–35% по данным фМРТ-исследований. Даже однократная 20-минутная ходьба повышает скорость обработки информации.</p>
+            </div>
+            <div class="card">
+                <h3>🧘 Типы упражнений: сравнение эффекта</h3>
+                <p><strong>Аэробные:</strong> сильнее всего влияют на память и гиппокамп. <strong>Силовые тренировки:</strong> улучшают исполнительный контроль, но требуют комбинации с аэробикой для общего эффекта. <strong>Координационные (йога, танцы):</strong> усиливают концентрацию и снижают стресс. Лучший результат — смешанная программа 3–5 раз в неделю.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭМПИРИЧЕСКИЕ ДАННЫЕ И КЕЙСЫ -->
+    <div class="section">
+        <h2 class="section-title">📈 Данные исследований и реальные кейсы</h2>
+        <table class="data-table">
+            <thead>
+                <tr><th>Исследование / Программа</th><th>Выборка</th><th>Результат (влияние на успеваемость)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Naperville School District (USA) — "Zero Hour PE"</td><td>~19 000 учеников</td><td>Участники утренних физкультурных занятий показали результаты по чтению и математике на 17% выше, чем контрольная группа. Международный тест TIMSS — 1 место по естественным наукам.</td></tr>
+                <tr><td>Датское исследование (2019) — активные перемены</td><td>873 школьника 6–10 лет</td><td>После внедрения 15-минутных активных пауз (подвижные игры) успеваемость по математике выросла на 8%, способность к решению задач — на 14%.</td></tr>
+                <tr><td>Мета-анализ (Singh et al., 2019)</td><td>35 000+ детей и подростков</td><td>Положительная корреляция между физической активностью и академическими результатами во всех предметах: r = 0.22 (p < 0.001), эффект сильнее в математике и родном языке.</td></tr>
+                <tr><td>Университет Гранады (2020) — кардиореспираторная выносливость</td><td>1700 студентов</td><td>Студенты с лучшей выносливостью сдавали экзамены на 22% лучше, особенно в областях, требующих рабочей памяти и быстрых когнитивных решений.</td></tr>
+            </tbody>
+        </table>
+        <div class="highlight" style="margin-top: 30px;">
+            <p><strong>📌 Вывод из больших данных:</strong> Учащиеся, которые выполняют 60 минут умеренной или высокой физической активности в день (рекомендация ВОЗ), в среднем опережают малоподвижных сверстников на целый учебный год по стандартизированным тестам.</p>
+        </div>
+    </div>
+
+    <!-- ПРАКТИЧЕСКИЕ РЕКОМЕНДАЦИИ: ШКОЛА И ДОМА -->
+    <div class="section">
+        <h2 class="section-title">🏆 Как внедрить физическую активность для повышения успеваемости</h2>
+        <div class="grid-2cols">
+            <div class="card">
+                <h3>🎓 Для учеников и студентов</h3>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>✓ Начни день с 10–15 мин зарядки или быстрой ходьбы — это «разбудит» префронтальную кору.</li>
+                    <li>✓ Перед сложными заданиями (зубрежка, матеша) сделай 5-минутную разминку или приседания/прыжки — приток крови улучшит усвоение.</li>
+                    <li>✓ Используй «активные перемены»: чередуй 30 минут учебы и 3-5 минут движения (танцы, растяжка).</li>
+                    <li>✓ Запишись в спортивную секцию минимум 2-3 раза в неделю — командные виды дополнительно развивают социальный интеллект и саморегуляцию.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🏫 Для учителей и родителей</h3>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>✓ Интегрируйте короткие физкультминутки на уроках (4-5 мин) — доказано повышение вовлечённости на 25%.</li>
+                    <li>✓ Организуйте уроки на свежем воздухе или активные перемены вместо сидения в телефонах.</li>
+                    <li>✓ Поощряйте ходьбу пешком до школы и обратно — этот ритуал снижает тревожность перед контрольными.</li>
+                    <li>✓ Оборудуйте класс подвижными партами (стоячие столы) для младших классов – исследования показывают, что дети с возможностью двигаться сжигают на 30% больше лишней энергии и лучше фокусируются.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="insight-box" style="margin-top: 20px;">
+            <p><strong>💡 Простой протокол «Зарядка для мозга»</strong> — перед экзаменом или важным тестом: 5 минут прыжков на месте + 3 минуты интенсивной ходьбы. За 15 минут до начала уровень BDNF подскакивает, а тревожность падает — доказанная стратегия успеха.</p>
+        </div>
+    </div>
+
+    <!-- МИФЫ И НАУЧНЫЙ РАЗБОР -->
+    <div class="section">
+        <h2 class="section-title">🧐 Разбор мифов vs факты</h2>
+        <div class="grid-2cols">
+            <div class="card">
+                <h3>❌ Миф: Спорт отвлекает от учёбы, тратит время</h3>
+                <p><strong>Факт:</strong> Мета-анализы не находят негативного влияния даже при 7+ часов спорта в неделю. Наоборот, активные учащиеся лучше планируют время и быстрее усваивают материал, что компенсирует «потерянные» часы. Умеренный объём (5-8 ч/нед) показывает максимальную академическую пользу.</p>
+            </div>
+            <div class="card">
+                <h3>❌ Миф: Упражнения помогают только гиперактивным детям</h3>
+                <p><strong>Факт:</strong> Эффект универсален для всех возрастов и уровней подготовки. Особенно значим для детей с трудностями обучения и СДВГ — регулярная активность нормализует уровень дофамина, улучшая концентрацию без медикаментов (исследования из Journal of Pediatrics).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- КОНКРЕТНЫЕ ПРИМЕРЫ РАСПИСАНИЙ И УПРАЖНЕНИЙ -->
+    <div class="section">
+        <h2 class="section-title">🗓️ Пример недельного расписания «Активный отличник»</h2>
+        <div style="background: white; border-radius: 28px; padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.03);">
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between;">
+                <div style="flex:1; min-width: 150px;"><strong>ПН/СР/ПТ</strong><br>⏰ 15 мин утром: разминка + прыжки через скакалку<br>🏃‍♂️ 30 мин бег/велосипед после школы<br>🧠 Перед уроками — быстрая ходьба 5 мин</div>
+                <div style="flex:1; min-width: 150px;"><strong>ВТ/ЧТ</strong><br>🧘 20 мин активная йога/стретчинг<br>🏋️‍♂️ 20 мин силовые (отжимания, приседания, планка)<br>📚 1 мин микропауза каждые 25 мин учёбы</div>
+                <div style="flex:1; min-width: 150px;"><strong>СБ/ВС</strong><br>🚴 Активный отдых: поход, плавание, танцы<br>🎮 подвижные игры с друзьями (бадминтон, фрисби)<br>☀️ солнце и движение для выработки витамина D и серотонина</div>
+            </div>
+            <p style="margin-top: 20px; font-size:0.9rem; background: #f0f6fa; padding: 12px; border-radius: 20px;">⭐ Каждое занятие стимулирует нейрогенез и подготовку мозга к обучению. Уже через 2 недели наблюдается повышение устойчивости внимания и снижение утомляемости.</p>
+        </div>
+    </div>
+
+    <!-- FAQ по теме -->
+    <div class="section">
+        <h2 class="section-title">❓ Частые вопросы о влиянии физической нагрузки на оценки</h2>
+        <div class="grid-2cols">
+            <div class="card">
+                <h3>💬 Как долго сохраняется эффект после тренировки?</h3>
+                <p>«Когнитивное окно» повышенной продуктивности открывается сразу после нагрузки и длится от 1 до 3 часов. Оптимально проводить физкультуру или активную перемену <strong>перед сложными предметами</strong> (математика, иностранный язык).</p>
+            </div>
+            <div class="card">
+                <h3>💬 Может ли перетренированность навредить?</h3>
+                <p>Чрезмерные интенсивные нагрузки без восстановления (например, ежедневные многочасовые тренировки у спортсменов) могут повышать кортизол и снижать концентрацию. Золотая середина — 30-60 минут умеренной или высокой интенсивности 4-5 раз в неделю.</p>
+            </div>
+            <div class="card">
+                <h3>💬 Работает ли это для всех возрастных групп?</h3>
+                <p>Да: у дошкольников физическая активность улучшает развитие префронтальной коры, у студентов — экзаменационные баллы, у взрослых, получающих образование, — скорость обучения и запоминания.</p>
+            </div>
+            <div class="card">
+                <h3>💬 Какие упражнения самые эффективные для памяти?</h3>
+                <p>Аэробные с умеренной интенсивностью (бег трусцой, быстрая ходьба, плавание, велосипед) — они максимально повышают BDNF. Дополните координационными (танцы) для когнитивной гибкости.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЦИТАТЫ ИССЛЕДОВАТЕЛЕЙ -->
+    <div class="insight-box" style="background: #fff6e5;">
+        <p style="font-style: italic; font-size: 1.05rem;">«Физическая активность — это не потеря времени для учёбы, а высокоэффективная инвестиция в мозг. Упражнения синхронизируют работу лобных долей и гиппокампа, что напрямую переводится в лучшие академические результаты» — <strong>Dr. John Ratey</strong>, автор книги «Spark: The Revolutionary New Science of Exercise and the Brain».</p>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px;">
+            <div>
+                <h3 style="color: white; margin-bottom: 12px;">⚡ Вывод</h3>
+                <p style="max-width: 400px;">Систематическая физическая нагрузка — один из самых мощных нефармакологических инструментов для повышения успеваемости, когнитивной выносливости и психоэмоционального здоровья. Движение и обучение неразрывны.</p>
+            </div>
+            <div>
+                <h3 style="color: white; margin-bottom: 12px;">📚 Основные источники</h3>
+                <ul style="list-style: none;">
+                    <li>✓ Singh et al., 2019 — British Journal of Sports Medicine</li>
+                    <li>✓ Hillman et al., 2014 — Brain & Cognition</li>
+                    <li>✓ Donnelly et al., 2016 — Medicine & Science in Sports & Exercise</li>
+                    <li>✓ Erickson et al., 2019 — Nature Reviews Neuroscience</li>
+                </ul>
+            </div>
+            <div>
+                <p>© 2025 — Научно-популярный проект о нейрофизиологии образования.<br>Сайт создан для демонстрации влияния физических упражнений на академическую успеваемость.</p>
+            </div>
+        </div>
+        <div style="border-top: 1px solid #2a5a6e; margin-top: 32px; padding-top: 24px; text-align: center; font-size: 0.85rem;">
+            Помните: даже 10 минут движения улучшают ваш мозг. Начните сегодня.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
